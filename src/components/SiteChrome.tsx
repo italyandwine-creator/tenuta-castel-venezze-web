@@ -19,7 +19,7 @@ const NAV_MOBILE = [...NAV, { href: "/contatti", label: "Contatti e come arrivar
 function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" className={`logo${light ? " logo-light" : ""}`} aria-label="Tenuta Castel Venezze, pagina iniziale">
-      <img src="/stemma-160.webp" srcSet="/stemma-160.webp 1x, /stemma.webp 2x" alt="" width={105} height={160} className="logo-stemma" />
+      {!light && <img src="/stemma-160.webp" srcSet="/stemma-160.webp 1x, /stemma.webp 2x" alt="" width={105} height={160} className="logo-stemma" />}
       <span className="logo-testo">Tenuta Castel Venezze</span>
     </Link>
   );

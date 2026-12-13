@@ -13,21 +13,37 @@ function connessioneLenta() {
   const c = (navigator as Navigator & { connection?: Conn }).connection;
   return Boolean(c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType ?? "")));
 }
-export function HeroVideo({ poster, alt }: { poster: string; alt: string }) {
+export function HeroVideo({ poster, alt, foto }: { poster: string; alt: string; foto: string }) {
   const ref = useRef<HTMLVideoElement>(null);
+  // Finito il video (o se non parte affatto) torna la foto di copertina.
+  const [finito, setFinito] = useState(false);
+  // Le foto del sito (public/foto) hanno anche le misure 640 e 1200; quelle da Sanity no.
+  const locale = foto.startsWith("/foto/") && foto.endsWith(".webp");
+  const base = foto.replace(/\.webp$/, "");
   const [inPausa, setInPausa] = useState(true); // il video parte fermo: lo avvia l'effetto qui sotto
 
   useEffect(() => {
     const v = ref.current;
     if (!v) return;
     const onPause = () => setInPausa(true);
-    const onPlay = () => setInPausa(false);
+    const onPlay = () => {
+      setInPausa(false);
+      setFinito(false);
+    };
+    const onEnded = () => setFinito(true);
     v.addEventListener("pause", onPause);
     v.addEventListener("play", onPlay);
+    v.addEventListener("ended", onEnded);
     const avvia = () => {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || connessioneLenta()) return;
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || connessioneLenta()) {
+        setFinito(true);
+        return;
+      }
       v.preload = "auto";
-      v.play().catch(onPause);
+      v.play().catch(() => {
+        onPause();
+        setFinito(true);
+      });
     };
     if (document.readyState === "complete") avvia();
     else window.addEventListener("load", avvia, { once: true });
@@ -35,6 +51,7 @@ export function HeroVideo({ poster, alt }: { poster: string; alt: string }) {
       window.removeEventListener("load", avvia);
       v.removeEventListener("pause", onPause);
       v.removeEventListener("play", onPlay);
+      v.removeEventListener("ended", onEnded);
     };
   }, []);
 
@@ -52,7 +69,6 @@ export function HeroVideo({ poster, alt }: { poster: string; alt: string }) {
         className="ph hero-img"
         poster={poster}
         muted
-        loop
         playsInline
         preload="none"
         aria-label={alt}
@@ -60,6 +76,16 @@ export function HeroVideo({ poster, alt }: { poster: string; alt: string }) {
         <source src="/video/tenuta-720.mp4" type="video/mp4" media="(max-width: 760px)" />
         <source src="/video/tenuta-1280.mp4" type="video/mp4" />
       </video>
+      {/* eslint-disable-next-line @next/next/no-img-element -- foto già in WebP in tre misure */}
+      <img
+        src={foto}
+        srcSet={locale ? `${base}-640.webp 640w, ${base}-1200.webp 1200w, ${foto} 2000w` : undefined}
+        sizes="(max-width: 1440px) 100vw, 1312px"
+        alt=""
+        aria-hidden="true"
+        decoding="async"
+        className={`ph hero-img hero-foto-fine${finito ? " visibile" : ""}`}
+      />
       <button type="button" className="hero-pausa" onClick={cambia} aria-pressed={inPausa}>
         {inPausa ? (
           <svg aria-hidden="true" viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M8 5v14l11-7z" /></svg>

@@ -304,7 +304,7 @@ a:hover {
   line-height: 1;
 }
 .logo-stemma {
-  height: 78px;
+  height: 100px;
   width: auto;
   display: block;
   flex: none;
@@ -313,9 +313,9 @@ a:hover {
 .logo-testo {
   font-family: var(--font-d);
   font-variant-caps: small-caps;
-  font-size: 21px;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.07em;
   white-space: nowrap;
 }
 .logo:hover {
@@ -977,7 +977,7 @@ a:hover {
     padding-bottom: 12px;
   }
   .logo-testo {
-    font-size: 17px;
+    font-size: 13px;
   }
   /* Su telefono Prenota sta nella barra in basso, non in testata. */
   .header .nav {
@@ -1234,17 +1234,27 @@ a:hover {
   color: #fff;
   text-decoration: underline;
 }
-.footer .logo-stemma {
-  background: var(--lino);
-  border-radius: 8px;
-  padding: 4px;
-  height: 64px;
+.footer .logo-testo {
+  font-size: 22px;
 }
 
 /* Video di apertura */
 .hero video.hero-img {
   position: absolute;
   inset: 0;
+}
+.hero-foto-fine {
+  opacity: 0;
+  transition: opacity 1.2s ease;
+  pointer-events: none;
+}
+.hero-foto-fine.visibile {
+  opacity: 1;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-foto-fine {
+    transition: none;
+  }
 }
 .hero-pausa {
   position: absolute;
@@ -1676,7 +1686,7 @@ a:hover {
 }
 @media (max-width: 760px) {
   .logo-stemma {
-    height: 56px;
+    height: 70px;
   }
   .page-head {
     padding-top: 36px;
