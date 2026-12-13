@@ -37,7 +37,7 @@ export default async function Home() {
             <div className="hero-actions">
               <Link href="/soggiorna" className="btn light">Vedi camere e cottage</Link>
               <VideoButton className="btn line">
-                <span aria-hidden="true">▶</span> Guarda il video
+                Guarda il video
               </VideoButton>
             </div>
           </div>

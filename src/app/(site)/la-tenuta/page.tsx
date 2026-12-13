@@ -21,7 +21,7 @@ export default function LaTenuta() {
         foto={foto("/foto/panoramica-parco.webp", "La tenuta e il parco in una foto panoramica")}
       >
         <VideoButton className="btn">
-          <span aria-hidden="true">▶</span> Guarda il video
+          Guarda il video
         </VideoButton>
       </PageHead>
 
