@@ -4,8 +4,15 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * Video di sfondo dell'apertura: senza audio, in loop, versione leggera su telefono.
- * Chi ha chiesto meno movimento vede la foto ferma. Il pulsante «Pausa» resta sempre disponibile.
+ * Chi ha chiesto meno movimento, o ha la connessione lenta / risparmio dati, vede la foto ferma.
+ * Il video si scarica solo dopo il caricamento della pagina, così non rallenta la prima foto (LCP).
+ * Il pulsante «Pausa» resta sempre disponibile.
  */
+type Conn = { saveData?: boolean; effectiveType?: string };
+function connessioneLenta() {
+  const c = (navigator as Navigator & { connection?: Conn }).connection;
+  return Boolean(c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType ?? "")));
+}
 export function HeroVideo({ poster, alt }: { poster: string; alt: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [inPausa, setInPausa] = useState(true); // il video parte fermo: lo avvia l'effetto qui sotto
@@ -17,8 +24,15 @@ export function HeroVideo({ poster, alt }: { poster: string; alt: string }) {
     const onPlay = () => setInPausa(false);
     v.addEventListener("pause", onPause);
     v.addEventListener("play", onPlay);
-    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(onPause);
+    const avvia = () => {
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || connessioneLenta()) return;
+      v.preload = "auto";
+      v.play().catch(onPause);
+    };
+    if (document.readyState === "complete") avvia();
+    else window.addEventListener("load", avvia, { once: true });
     return () => {
+      window.removeEventListener("load", avvia);
       v.removeEventListener("pause", onPause);
       v.removeEventListener("play", onPlay);
     };
@@ -40,7 +54,7 @@ export function HeroVideo({ poster, alt }: { poster: string; alt: string }) {
         muted
         loop
         playsInline
-        preload="metadata"
+        preload="none"
         aria-label={alt}
       >
         <source src="/video/tenuta-720.mp4" type="video/mp4" media="(max-width: 760px)" />
