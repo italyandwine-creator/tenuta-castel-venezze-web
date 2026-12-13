@@ -1,0 +1,522 @@
+{
+ "aerea": {
+  "widths": [
+   640,
+   1024
+  ],
+  "width": 1024,
+  "height": 575
+ },
+ "aerea-bosco": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1499
+ },
+ "aerea-piscina-viali": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1499
+ },
+ "aerea-tenuta": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1499
+ },
+ "barchessa-esterni": {
+  "widths": [
+   640,
+   1024
+  ],
+  "width": 1024,
+  "height": 576
+ },
+ "barchessa-ombrelloni": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1499
+ },
+ "barchessa-portico": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1499
+ },
+ "barchessa-rose": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1125
+ },
+ "bosco": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1349
+ },
+ "camera-giacinto": {
+  "widths": [
+   640,
+   1024
+  ],
+  "width": 1024,
+  "height": 683
+ },
+ "camera-mimosa": {
+  "widths": [
+   640,
+   1024
+  ],
+  "width": 1024,
+  "height": 683
+ },
+ "camera-primula": {
+  "widths": [
+   640,
+   1024
+  ],
+  "width": 1024,
+  "height": 684
+ },
+ "cantina": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1013
+ },
+ "casette-roseto": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1499
+ },
+ "cena-gala-portico": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 3556
+ },
+ "colazione": {
+  "widths": [
+   640,
+   1024
+  ],
+  "width": 1024,
+  "height": 576
+ },
+ "coniglio-cacciatora": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 3556
+ },
+ "corte-pini": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1499
+ },
+ "corte-pini-roseto": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1499
+ },
+ "cottage-pino": {
+  "widths": [
+   640,
+   1024
+  ],
+  "width": 1024,
+  "height": 576
+ },
+ "creme-brulee": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 3556
+ },
+ "cupola-cioccolato": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1125
+ },
+ "cupola-cioccolato-tavola": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 3556
+ },
+ "drone-villa": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1349
+ },
+ "facciata-arco": {
+  "widths": [
+   640,
+   1200,
+   1978
+  ],
+  "width": 1978,
+  "height": 1483
+ },
+ "giardino-rose-portico": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1125
+ },
+ "hero-barchessa": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1202
+ },
+ "lezione-pasta": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1013
+ },
+ "orto": {
+  "widths": [
+   640,
+   960
+  ],
+  "width": 960,
+  "height": 640
+ },
+ "panoramica-parco": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 804
+ },
+ "piscina": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1202
+ },
+ "piscina-acqua": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1499
+ },
+ "piscina-alto": {
+  "widths": [
+   640,
+   1200,
+   1990
+  ],
+  "width": 1990,
+  "height": 1492
+ },
+ "piscina-alto-verticale": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1500
+ },
+ "piscina-bordo": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1500
+ },
+ "piscina-lettini": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1499
+ },
+ "piscina-ombrelloni": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1499
+ },
+ "piscina-pergola": {
+  "widths": [
+   640,
+   1200,
+   1989
+  ],
+  "width": 1989,
+  "height": 1491
+ },
+ "piscina-pini": {
+  "widths": [
+   640,
+   1200,
+   1600
+  ],
+  "width": 1600,
+  "height": 1068
+ },
+ "portico": {
+  "widths": [
+   640,
+   1200,
+   1400
+  ],
+  "width": 1400,
+  "height": 1050
+ },
+ "portico-evento": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1125
+ },
+ "portico-notte": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1125
+ },
+ "portico-tende": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1125
+ },
+ "pranzo-portico": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1350
+ },
+ "ravioli": {
+  "widths": [
+   640,
+   1200,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "risotto": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1350
+ },
+ "risotto-barbabietola": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1125
+ },
+ "risotto-barbabietola-tavola": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 3556
+ },
+ "salone-sera": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1125
+ },
+ "salotto-camino": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1125
+ },
+ "simone": {
+  "widths": [
+   600
+  ],
+  "width": 600,
+  "height": 600
+ },
+ "tiramisu": {
+  "widths": [
+   640,
+   1200,
+   1350
+  ],
+  "width": 1350,
+  "height": 1800
+ },
+ "tortelli": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1125
+ },
+ "tortino-frutti-bosco": {
+  "widths": [
+   640,
+   1200,
+   1402
+  ],
+  "width": 1402,
+  "height": 1122
+ },
+ "viale": {
+  "widths": [
+   640,
+   960
+  ],
+  "width": 960,
+  "height": 641
+ },
+ "viale-alberi": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1125
+ },
+ "viale-parco": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1125
+ },
+ "villa-giardino": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1499
+ },
+ "villa-inverno": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1125
+ }
+}
