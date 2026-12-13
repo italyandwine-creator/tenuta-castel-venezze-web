@@ -1,0 +1,189 @@
+{
+ "aerea": {
+  "widths": [
+   640,
+   1024
+  ],
+  "width": 1024,
+  "height": 575
+ },
+ "barchessa-esterni": {
+  "widths": [
+   640,
+   1024
+  ],
+  "width": 1024,
+  "height": 576
+ },
+ "bosco": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1349
+ },
+ "camera-giacinto": {
+  "widths": [
+   640,
+   1024
+  ],
+  "width": 1024,
+  "height": 683
+ },
+ "camera-mimosa": {
+  "widths": [
+   640,
+   1024
+  ],
+  "width": 1024,
+  "height": 683
+ },
+ "camera-primula": {
+  "widths": [
+   640,
+   1024
+  ],
+  "width": 1024,
+  "height": 684
+ },
+ "cantina": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1013
+ },
+ "colazione": {
+  "widths": [
+   640,
+   1024
+  ],
+  "width": 1024,
+  "height": 576
+ },
+ "cottage-pino": {
+  "widths": [
+   640,
+   1024
+  ],
+  "width": 1024,
+  "height": 576
+ },
+ "drone-villa": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1349
+ },
+ "hero-barchessa": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1202
+ },
+ "lezione-pasta": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1013
+ },
+ "orto": {
+  "widths": [
+   640,
+   960
+  ],
+  "width": 960,
+  "height": 640
+ },
+ "piscina": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1202
+ },
+ "piscina-pini": {
+  "widths": [
+   640,
+   1200,
+   1600
+  ],
+  "width": 1600,
+  "height": 1068
+ },
+ "portico": {
+  "widths": [
+   640,
+   1200,
+   1400
+  ],
+  "width": 1400,
+  "height": 1050
+ },
+ "pranzo-portico": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1350
+ },
+ "ravioli": {
+  "widths": [
+   640,
+   1200,
+   1280
+  ],
+  "width": 1280,
+  "height": 960
+ },
+ "risotto": {
+  "widths": [
+   640,
+   1200,
+   1800
+  ],
+  "width": 1800,
+  "height": 1350
+ },
+ "simone": {
+  "widths": [
+   600
+  ],
+  "width": 600,
+  "height": 600
+ },
+ "tiramisu": {
+  "widths": [
+   640,
+   1200,
+   1350
+  ],
+  "width": 1350,
+  "height": 1800
+ },
+ "viale": {
+  "widths": [
+   640,
+   960
+  ],
+  "width": 960,
+  "height": 641
+ }
+}
