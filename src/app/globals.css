@@ -298,8 +298,20 @@ a:hover {
   text-decoration: none;
   color: var(--inchiostro);
   display: inline-flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 12px;
   line-height: 1;
+}
+.logo-stemma {
+  height: 58px;
+  width: auto;
+  display: block;
+  flex: none;
+}
+.logo-testo {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 3px;
 }
 .logo:hover {
   color: var(--inchiostro);
@@ -860,7 +872,7 @@ a:hover {
   }
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1180px) {
   .nav a:not(.btn) {
     display: none;
   }
@@ -933,6 +945,8 @@ a:hover {
   .header .nav {
     margin-left: auto;
   }
+}
+@media (max-width: 960px) {
   .locanda,
   .parco,
   .storia-in {
@@ -1210,4 +1224,508 @@ a:hover {
 /* Lo chef: il viso sta in alto nella foto. */
 .locanda-photos > .frame:first-child img {
   object-position: center 22%;
+}
+
+/* ---------- Pagine per argomento, offerte, news, video e foto a 360° ---------- */
+.nav {
+  gap: 22px;
+}
+.topbar-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+}
+.topbar-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+.footer .logo-stemma {
+  background: var(--lino);
+  border-radius: 8px;
+  padding: 4px;
+  height: 64px;
+}
+
+/* Video di apertura */
+.hero video.hero-img {
+  position: absolute;
+  inset: 0;
+}
+.hero-pausa {
+  position: absolute;
+  right: 20px;
+  top: 20px;
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(251, 248, 242, 0.7);
+  background: rgba(31, 45, 36, 0.45);
+  color: var(--lino);
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+}
+.hero-pausa:hover {
+  background: rgba(31, 45, 36, 0.7);
+}
+.video-dialog {
+  width: min(1100px, 94vw);
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: #000;
+  overflow: visible;
+}
+.video-dialog::backdrop {
+  background: rgba(20, 16, 13, 0.82);
+}
+.video-dialog video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.video-chiudi {
+  position: absolute;
+  top: -52px;
+  right: 0;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(251, 248, 242, 0.7);
+  background: transparent;
+  color: var(--lino);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Foto a 360° */
+.pano {
+  margin: 36px 0 0;
+}
+.pano-box {
+  position: relative;
+  aspect-ratio: 16 / 8;
+  max-height: 72vh;
+  width: 100%;
+  border-radius: var(--r);
+  overflow: hidden;
+  background: var(--pino-scuro);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.pano-box:active {
+  cursor: grabbing;
+}
+.pano-anteprima,
+.pano-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.pano-canvas {
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.pano-pronto .pano-canvas {
+  opacity: 1;
+}
+.pano-hint {
+  position: absolute;
+  left: 50%;
+  bottom: 18px;
+  transform: translateX(-50%);
+  background: rgba(31, 45, 36, 0.72);
+  color: var(--lino);
+  padding: 9px 16px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  pointer-events: none;
+  transition: opacity 0.3s;
+  white-space: nowrap;
+}
+.pano-hint-via {
+  opacity: 0;
+}
+.pano-full {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 0;
+  background: rgba(251, 248, 242, 0.92);
+  color: var(--inchiostro);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pano-box:fullscreen {
+  border-radius: 0;
+  max-height: none;
+  aspect-ratio: auto;
+}
+.pano-cap {
+  margin-top: 10px;
+  font-size: 14px;
+  color: var(--grigio);
+}
+
+/* Apertura delle pagine interne */
+.page-head {
+  padding-top: 64px;
+}
+.page-head-text {
+  max-width: 780px;
+}
+.page-title {
+  font-size: clamp(44px, 5.6vw, 76px);
+  line-height: 1;
+  margin-top: 14px;
+}
+.page-head .lead {
+  margin-top: 22px;
+  max-width: 640px;
+}
+.page-head-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+.page-head-img {
+  margin-top: 44px;
+  aspect-ratio: 21 / 9;
+  border-radius: var(--r);
+  overflow: hidden;
+  position: relative;
+}
+.page-head-img > img {
+  position: absolute;
+  inset: 0;
+}
+.btn.line-dark {
+  background: transparent;
+  color: var(--inchiostro);
+  border: 1px solid var(--inchiostro);
+}
+.btn.line-dark:hover {
+  background: var(--inchiostro);
+  color: var(--lino);
+}
+
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 56px;
+  align-items: start;
+}
+.prose p {
+  font-size: 18px;
+  line-height: 1.65;
+  margin: 0 0 18px;
+  max-width: 66ch;
+}
+.more {
+  margin: 24px 0 0;
+  text-align: right;
+}
+.more-left {
+  margin: 18px 0 0;
+}
+.group-title {
+  margin: 0 0 28px;
+  font-size: clamp(32px, 3.4vw, 44px);
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 36px;
+}
+.gallery-top {
+  margin-top: 16px;
+}
+.gallery-item {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--r);
+  overflow: hidden;
+  position: relative;
+}
+.gallery-item > img {
+  position: absolute;
+  inset: 0;
+}
+.gallery.gallery-4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+/* Foto verticali dei piatti: il piatto sta in basso, l'inquadratura lo segue */
+.gallery-alta .gallery-item {
+  aspect-ratio: 4 / 5;
+}
+.gallery-alta .gallery-item > img {
+  object-position: 50% 78%;
+}
+
+.units-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Offerte */
+.offers {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 36px;
+}
+.group-title + .offers,
+.group-title + .news-grid {
+  margin-top: 0;
+}
+.offer-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  color: inherit;
+  text-decoration: none;
+}
+.offer-link:hover {
+  color: inherit;
+}
+.offer-link:hover .offer-title {
+  color: var(--mattone);
+}
+.offer-img {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+}
+.offer-img > img {
+  position: absolute;
+  inset: 0;
+}
+.offer-body {
+  padding: 22px 24px 16px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.offer-title {
+  font-size: 30px;
+  line-height: 1.06;
+  margin-top: 6px;
+}
+.offer-price {
+  font-size: 30px;
+  font-weight: 600;
+  margin: 4px 0 0;
+}
+.tag {
+  position: absolute;
+  left: 14px;
+  top: 14px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: var(--lino);
+  color: var(--inchiostro);
+}
+.tag-soggiorno {
+  background: var(--pino);
+  color: var(--lino);
+}
+.tag-ristorante {
+  background: var(--mattone);
+  color: var(--lino);
+}
+.tag-corso {
+  background: var(--paglia);
+  color: var(--inchiostro);
+}
+.chips {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--bordo);
+  background: var(--lino);
+  color: var(--inchiostro);
+  text-decoration: none;
+  font-weight: 600;
+}
+.chip:hover {
+  border-color: var(--mattone);
+  color: var(--mattone);
+}
+.chip-n {
+  font-size: 13px;
+  color: var(--grigio);
+}
+
+/* News */
+.news-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  margin-top: 36px;
+}
+.news-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+.news-link:hover {
+  color: inherit;
+}
+.news-link:hover .news-title {
+  color: var(--mattone);
+}
+.news-img {
+  aspect-ratio: 3 / 2;
+  border-radius: var(--r);
+  overflow: hidden;
+  position: relative;
+  margin-bottom: 16px;
+}
+.news-img > img {
+  position: absolute;
+  inset: 0;
+}
+.news-title {
+  font-size: 28px;
+  line-height: 1.08;
+  margin: 6px 0 6px;
+}
+
+/* Riquadri informativi */
+.info-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding-top: 48px;
+}
+.info-box {
+  background: var(--lino);
+  border: 1px solid var(--bordo-card);
+  border-radius: var(--r);
+  padding: 24px 26px;
+}
+.info-box p {
+  margin: 6px 0 0;
+}
+.mini-k-top {
+  margin-top: 18px !important;
+}
+.check {
+  list-style: none;
+  padding: 0;
+  margin: 8px 0 0;
+}
+.check li {
+  padding-left: 22px;
+  position: relative;
+  margin-top: 6px;
+}
+.check li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 7px;
+  width: 9px;
+  height: 5px;
+  border-left: 2px solid var(--pino);
+  border-bottom: 2px solid var(--pino);
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 1100px) {
+  .offers,
+  .news-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 960px) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .info-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .units-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 760px) {
+  .logo-stemma {
+    height: 46px;
+  }
+  .page-head {
+    padding-top: 36px;
+  }
+  .page-head-img {
+    aspect-ratio: 4 / 3;
+    margin-left: -20px;
+    margin-right: -20px;
+    border-radius: 0;
+  }
+  .offers,
+  .news-grid,
+  .gallery {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .pano-box {
+    aspect-ratio: 4 / 5;
+    max-height: 70vh;
+  }
+  .prose p {
+    font-size: 17px;
+  }
+  .more {
+    text-align: left;
+  }
+  .hero-pausa {
+    top: 14px;
+    right: 14px;
+  }
+  .video-chiudi {
+    top: -50px;
+  }
+}
+@media (max-width: 760px) {
+  .gallery.gallery-alta {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+}
+/* La prima foto della Locanda è verticale: il piatto sta in basso */
+.locanda-photos > .frame img {
+  object-position: 50% 82%;
 }

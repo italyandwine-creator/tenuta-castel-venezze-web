@@ -44,3 +44,36 @@ export type SiteContent = {
   corsi: { titolo: string; titoloCorsivo: string; dettagli: string; prezzoDa: number; foto: Foto };
   storia: { titolo: string; titoloCorsivo: string; testo: string; foto: Foto };
 };
+
+export type CategoriaOfferta = "soggiorno" | "ristorante" | "corso";
+
+export type Offerta = {
+  slug: string;
+  titolo: string;
+  categoria: CategoriaOfferta;
+  sottotitolo: string;
+  prezzo?: string; // es. «75 € a persona»; vuoto = prezzo su richiesta
+  periodo?: string; // es. «Da aprile a settembre»
+  al?: string; // AAAA-MM-GG: dopo questa data l'offerta sparisce dal sito
+  inEvidenza?: boolean;
+  foto: Foto;
+  testo: string[]; // paragrafi
+  incluso: string[];
+};
+
+export type CategoriaNews = "tenuta" | "territorio";
+
+export type News = {
+  slug: string;
+  titolo: string;
+  categoria: CategoriaNews;
+  data: string; // AAAA-MM-GG, data di pubblicazione
+  estratto: string;
+  luogo?: string;
+  dal?: string; // per mostre ed eventi
+  al?: string;
+  link?: string;
+  linkTesto?: string;
+  foto: Foto;
+  testo: string[];
+};

@@ -97,9 +97,9 @@ export const defaultContent: SiteContent = {
       { data: "2026-12-31", titolo: "Cenone di Capodanno", prezzo: "95 €" },
     ],
     foto: [
-      { src: "/foto/simone.webp", alt: "Lo chef Simone Pinato" },
-      { src: "/foto/risotto.webp", alt: "Risotto della Locanda" },
-      { src: "/foto/ravioli.webp", alt: "Ravioli fatti a mano" },
+      { src: "/foto/coniglio-cacciatora.webp", alt: "Coniglio alla cacciatora con polenta e verdure, servito al tavolo con un calice di rosso" },
+      { src: "/foto/tortelli.webp", alt: "Tortelli fatti a mano con pomodorini" },
+      { src: "/foto/tortino-frutti-bosco.webp", alt: "Tortino con crema e frutti di bosco" },
     ],
   },
   parco: {

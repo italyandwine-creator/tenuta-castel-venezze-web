@@ -4,23 +4,30 @@ import { tel } from "@/lib/format";
 import { MobileMenu } from "./MobileMenu";
 import { PrenotaButton } from "./Prenota";
 
-const NAV = [
-  { href: "/#dormire", label: "Camere e cottage" },
-  { href: "/#locanda", label: "Locanda Venezze" },
-  { href: "/#parco", label: "Parco e piscina" },
-  { href: "/#matrimoni", label: "Matrimoni" },
-  { href: "/#corsi", label: "Corsi di cucina" },
-  { href: "/#storia", label: "La storia" },
+export const NAV = [
+  { href: "/la-tenuta", label: "La tenuta" },
+  { href: "/soggiorna", label: "Soggiorna" },
+  { href: "/ristorante", label: "Ristorante" },
+  { href: "/corsi-di-cucina", label: "Corsi di cucina" },
+  { href: "/matrimoni", label: "Matrimoni" },
+  { href: "/offerte", label: "Offerte" },
+  { href: "/news", label: "News" },
 ];
+const NAV_MOBILE = [...NAV, { href: "/contatti", label: "Contatti e come arrivare" }];
 
+/* eslint-disable @next/next/no-img-element -- stemma già in WebP, due misure */
 function Logo({ light = false }: { light?: boolean }) {
   return (
     <Link href="/" className={`logo${light ? " logo-light" : ""}`} aria-label="Tenuta Castel Venezze, pagina iniziale">
-      <span className="logo-k">Tenuta</span>
-      <span className="logo-n d">Castel Venezze</span>
+      <img src="/stemma-160.webp" srcSet="/stemma-160.webp 1x, /stemma.webp 2x" alt="" width={105} height={160} className="logo-stemma" />
+      <span className="logo-testo">
+        <span className="logo-k">Tenuta</span>
+        <span className="logo-n">Castel Venezze</span>
+      </span>
     </Link>
   );
 }
+/* eslint-enable @next/next/no-img-element */
 
 export function TopBar({ c }: { c: SiteContent }) {
   return (
@@ -28,7 +35,8 @@ export function TopBar({ c }: { c: SiteContent }) {
       <div className="wrap topbar-in">
         <span className="topbar-info">{c.barraInfo}</span>
         <span>
-          Camere e cottage{" "}
+          <Link href="/contatti" className="topbar-link">Contatti</Link>
+          {" · "}Camere e cottage{" "}
           <a href={tel(c.telefonoCamere)} className="topbar-tel">
             {c.telefonoCamere}
           </a>
@@ -51,7 +59,7 @@ export function Header() {
           ))}
           <PrenotaButton className="btn pino nav-cta">Prenota</PrenotaButton>
         </nav>
-        <MobileMenu items={NAV} />
+        <MobileMenu items={NAV_MOBILE} />
       </div>
     </header>
   );
@@ -90,7 +98,15 @@ export function Footer({ c }: { c: SiteContent }) {
           </p>
         </div>
         <div>
-          <p className="footer-k">La tenuta</p>
+          <p className="footer-k">Il sito</p>
+          <p>
+            {NAV_MOBILE.map((n, i) => (
+              <span key={n.href}>
+                {i > 0 && <br />}
+                <Link href={n.href}>{n.label}</Link>
+              </span>
+            ))}
+          </p>
           <p className="footer-small">P.IVA 01492000292 · CIN IT029044B5TQ44D6O4</p>
         </div>
       </div>

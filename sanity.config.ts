@@ -28,6 +28,8 @@ export default defineConfig({
           .items([
             S.listItem().title("Testi del sito").id("sito").child(S.document().schemaType("sito").documentId("sito")),
             S.documentTypeListItem("sistemazione").title("Camere e cottage"),
+            S.documentTypeListItem("offerta").title("Offerte"),
+            S.documentTypeListItem("news").title("News ed eventi"),
             S.documentTypeListItem("evento").title("Eventi della Locanda"),
             S.listItem().title("Menu della Locanda").id("menu").child(S.document().schemaType("menu").documentId("menu")),
           ]),

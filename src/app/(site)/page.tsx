@@ -1,19 +1,30 @@
+import Link from "next/link";
 import { BookingBar } from "@/components/BookingBar";
+import { foto, NewsCard, OfferCard, UnitCard } from "@/components/Blocks";
+import { HeroVideo, VideoButton } from "@/components/HeroVideo";
+import { Panorama360 } from "@/components/Panorama360";
 import { Photo } from "@/components/Photo";
 import { PrenotaButton } from "@/components/Prenota";
 import { Title } from "@/components/Title";
-import { getContent, getMenu } from "@/content/load";
-import { dataBreve, euro, tel } from "@/lib/format";
+import { getContent, getMenu, getNews, getOfferte } from "@/content/load";
+import { dataBreve, euro } from "@/lib/format";
+
+const PARCO_FOTO = [
+  foto("/foto/piscina-alto.webp", "La piscina tra i pini vista dall'alto"),
+  foto("/foto/aerea-piscina-viali.webp", "I viali del parco e la piscina dal drone"),
+  foto("/foto/corte-pini.webp", "La corte con i pini e la barchessa"),
+];
 
 export default async function Home() {
-  const [c, menu] = await Promise.all([getContent(), getMenu()]);
+  const [c, menu, offerte, news] = await Promise.all([getContent(), getMenu(), getOfferte(), getNews()]);
+  const inEvidenza = (offerte.filter((o) => o.inEvidenza).length ? offerte.filter((o) => o.inEvidenza) : offerte).slice(0, 3);
   const unitaBooking = c.unita.map(({ id, nome, gruppo, simplebookingId, prezzoDa }) => ({ id, nome, gruppo, simplebookingId, prezzoDa }));
 
   return (
     <>
       <section className="hero-wrap" aria-labelledby="hero-title">
         <div className="hero">
-          <Photo foto={c.hero.foto} sizes="(max-width: 760px) 100vw, 1376px" priority className="ph hero-img" />
+          <HeroVideo poster="/video/tenuta-poster.webp" alt={c.hero.foto.alt} />
           <div className="hero-shade" aria-hidden="true" />
           <div className="hero-text">
             <p className="k k-light">{c.hero.occhiello}</p>
@@ -24,8 +35,10 @@ export default async function Home() {
             </h1>
             <p className="hero-sub">{c.hero.sottotitolo}</p>
             <div className="hero-actions">
-              <a href="#dormire" className="btn light">Vedi camere e cottage</a>
-              <a href={tel(c.telefonoCamere)} className="btn line">Chiama {c.telefonoCamere}</a>
+              <Link href="/soggiorna" className="btn light">Vedi camere e cottage</Link>
+              <VideoButton className="btn line">
+                <span aria-hidden="true">▶</span> Guarda il video
+              </VideoButton>
             </div>
           </div>
         </div>
@@ -44,28 +57,14 @@ export default async function Home() {
         </div>
         <div className="units">
           {c.unita.map((u) => (
-            <article key={u.id} className="card unit">
-              <div className="unit-img">
-                <Photo foto={u.foto} sizes="(max-width: 760px) 100vw, (max-width: 1100px) 40vw, 300px" />
-              </div>
-              <div className="unit-body">
-                <p className="card-k">{u.gruppo === "cottage" ? "Cottage nel parco" : "Camera in villa"}</p>
-                <h3 className="d unit-name">{u.nome}</h3>
-                <p className="meta">{u.dettagli}</p>
-                <p className="unit-text">{u.testo}</p>
-                <div className="card-foot">
-                  <span className="price">
-                    da <strong className="d">{euro(u.prezzoDa)}</strong> / notte
-                  </span>
-                  <PrenotaButton className="go" tab={u.gruppo} unitId={u.id}>
-                    Prenota <span aria-hidden="true">→</span>
-                    <span className="sr-only"> {u.nome}</span>
-                  </PrenotaButton>
-                </div>
-              </div>
-            </article>
+            <UnitCard key={u.id} u={u} />
           ))}
         </div>
+        <p className="more">
+          <Link href="/soggiorna" className="go">
+            Servizi, piscina e come si prenota <span aria-hidden="true">→</span>
+          </Link>
+        </p>
       </section>
 
       <section id="locanda" className="wrap section" aria-labelledby="locanda-title">
@@ -104,11 +103,9 @@ export default async function Home() {
             </div>
             <div className="locanda-actions">
               <PrenotaButton className="btn" tab="tavolo">Prenota il tavolo</PrenotaButton>
-              {menu ? (
-                <a href="/menu" className="btn line">Il menu</a>
-              ) : (
-                <a href={tel(c.telefonoLocanda)} className="btn line">Chiama {c.telefonoLocanda}</a>
-              )}
+              <Link href={menu ? "/menu" : "/ristorante"} className="btn line">
+                {menu ? "Il menu" : "Scopri la Locanda"}
+              </Link>
             </div>
           </div>
           <div className="locanda-photos">
@@ -136,10 +133,10 @@ export default async function Home() {
         </div>
         <div className="parco-photos">
           <div className="rounded">
-            <Photo foto={c.parco.foto[0]} sizes="(max-width: 760px) 100vw, 430px" />
+            <Photo foto={PARCO_FOTO[0]} sizes="(max-width: 760px) 100vw, 430px" />
           </div>
           <div className="parco-col">
-            {c.parco.foto.slice(1, 3).map((f) => (
+            {PARCO_FOTO.slice(1, 3).map((f) => (
               <div className="rounded" key={f.src}>
                 <Photo foto={f} sizes="(max-width: 760px) 50vw, 290px" />
               </div>
@@ -147,6 +144,48 @@ export default async function Home() {
           </div>
         </div>
       </section>
+
+      <section className="wrap section" aria-labelledby="pano-title">
+        <div className="section-head">
+          <div>
+            <p className="k">A 360 gradi</p>
+            <h2 id="pano-title" className="d h2">
+              Guardatevi intorno, <em className="accent-pino">prima di arrivare.</em>
+            </h2>
+          </div>
+          <p className="lead">La piscina e il parco ripresi dall&apos;alto: trascinate la foto per girarvi in ogni direzione.</p>
+        </div>
+        <Panorama360
+          nome="piscina"
+          titolo="La piscina e il parco dall'alto, a 360 gradi"
+          alt="Foto a 360 gradi della tenuta vista dal drone sopra la piscina"
+          pitch={-20}
+        />
+      </section>
+
+      {inEvidenza.length > 0 && (
+        <section className="wrap section" aria-labelledby="offerte-title">
+          <div className="section-head">
+            <div>
+              <p className="k">Offerte</p>
+              <h2 id="offerte-title" className="d h2">
+                Pacchetti e serate, <em className="accent-mattone">pensati per stagione.</em>
+              </h2>
+            </div>
+            <p className="lead">Soggiorni con escursioni, pranzi delle feste e lezioni di cucina. Cambiano durante l&apos;anno.</p>
+          </div>
+          <div className="offers">
+            {inEvidenza.map((o) => (
+              <OfferCard key={o.slug} o={o} />
+            ))}
+          </div>
+          <p className="more">
+            <Link href="/offerte" className="go">
+              Tutte le offerte <span aria-hidden="true">→</span>
+            </Link>
+          </p>
+        </section>
+      )}
 
       <section className="wrap section eventi-grid" aria-label="Matrimoni e corsi di cucina">
         <article id="matrimoni" className="card card-col">
@@ -159,12 +198,9 @@ export default async function Home() {
             <p className="meta">{c.matrimoni.dettagli}</p>
             <div className="card-foot">
               <span className="muted">Visita su appuntamento</span>
-              <a
-                className="go"
-                href={`mailto:${c.email}?subject=${encodeURIComponent("Richiesta visita per un matrimonio")}`}
-              >
-                Richiedi una visita <span aria-hidden="true">→</span>
-              </a>
+              <Link className="go" href="/matrimoni">
+                Scopri <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </article>
@@ -180,13 +216,37 @@ export default async function Home() {
               <span className="price">
                 da <strong className="d">{euro(c.corsi.prezzoDa)}</strong> a persona
               </span>
-              <PrenotaButton className="go" tab="corso">
-                Scegli la lezione <span aria-hidden="true">→</span>
-              </PrenotaButton>
+              <Link className="go" href="/corsi-di-cucina">
+                Scopri <span aria-hidden="true">→</span>
+              </Link>
             </div>
           </div>
         </article>
       </section>
+
+      {news.length > 0 && (
+        <section className="wrap section" aria-labelledby="news-title">
+          <div className="section-head">
+            <div>
+              <p className="k">News</p>
+              <h2 id="news-title" className="d h2">
+                Novità dalla tenuta <em className="accent-pino">e mostre nei dintorni.</em>
+              </h2>
+            </div>
+            <p className="lead">Rovigo e il Polesine hanno un calendario di mostre che vale il viaggio.</p>
+          </div>
+          <div className="news-grid">
+            {news.slice(0, 3).map((n) => (
+              <NewsCard key={n.slug} n={n} />
+            ))}
+          </div>
+          <p className="more">
+            <Link href="/news" className="go">
+              Tutte le news <span aria-hidden="true">→</span>
+            </Link>
+          </p>
+        </section>
+      )}
 
       <section id="storia" className="storia" aria-labelledby="storia-title">
         <div className="wrap storia-in">
@@ -199,6 +259,11 @@ export default async function Home() {
               {c.storia.titolo} <em className="accent-mattone">{c.storia.titoloCorsivo}</em>
             </h2>
             <p className="lead">{c.storia.testo}</p>
+            <p className="more-left">
+              <Link href="/la-tenuta" className="go">
+                La storia della tenuta <span aria-hidden="true">→</span>
+              </Link>
+            </p>
           </div>
         </div>
       </section>

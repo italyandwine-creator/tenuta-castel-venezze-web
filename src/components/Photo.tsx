@@ -21,7 +21,6 @@ export function Photo({ foto, sizes, className = "ph", priority, style }: Props)
       className={className}
       style={style}
       loading={priority ? "eager" : "lazy"}
-      fetchPriority={priority ? "high" : undefined}
       decoding="async"
     />
   );

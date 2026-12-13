@@ -1,8 +1,9 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { client, sanityImageSize, sanityImageUrl } from "@/sanity/client";
 import { defaultContent } from "./default";
+import { defaultNews, defaultOfferte } from "./extra";
 import misure from "./foto-misure.json";
-import type { Evento, Foto, Menu, SiteContent, Unit } from "./types";
+import type { Evento, Foto, Menu, News, Offerta, SiteContent, Unit } from "./types";
 
 type Misure = Record<string, { widths: number[]; width: number; height: number }>;
 type SanityFoto = { asset?: { _ref?: string }; alt?: string } | null;
@@ -115,4 +116,66 @@ export async function getMenu(): Promise<Menu | null> {
     console.error("sanity.menu_fetch_failed", err instanceof Error ? err.message : err);
     return null;
   }
+}
+
+// ---------- Offerte e news ----------
+
+const paragrafi = (t: unknown): string[] | null =>
+  typeof t === "string" && t.trim() ? t.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean) : null;
+
+type SanityOfferta = Omit<Offerta, "foto" | "testo"> & { foto: SanityFoto; testo?: string };
+type SanityNews = Omit<News, "foto" | "testo"> & { foto: SanityFoto; testo?: string };
+
+const OFFERTE_QUERY = `*[_type == "offerta" && defined(slug.current)] | order(coalesce(ordine, 99) asc, _createdAt asc){
+  "slug": slug.current, titolo, categoria, sottotitolo, prezzo, periodo, al, inEvidenza, foto, testo, incluso
+}`;
+const NEWS_QUERY = `*[_type == "news" && defined(slug.current)] | order(data desc){
+  "slug": slug.current, titolo, categoria, data, estratto, luogo, dal, al, link, linkTesto, foto, testo
+}`;
+
+const oggiISO = () => new Date().toISOString().slice(0, 10);
+
+/** Offerte ancora valide. Se su Sanity non ce n'è nessuna, quelle di partenza. */
+export async function getOfferte(): Promise<Offerta[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("contenuti");
+  let lista: SanityOfferta[] = [];
+  try {
+    lista = (await client.fetch<SanityOfferta[]>(OFFERTE_QUERY)) ?? [];
+  } catch (err) {
+    console.error("sanity.offerte_fetch_failed", err instanceof Error ? err.message : err);
+  }
+  const fallbackFoto = defaultOfferte[0].foto;
+  const tutte: Offerta[] = lista.length
+    ? lista.map((o) => ({
+        ...o,
+        sottotitolo: o.sottotitolo ?? "",
+        incluso: o.incluso ?? [],
+        testo: paragrafi(o.testo) ?? [],
+        foto: fromSanity(o.foto, defaultOfferte.find((d) => d.categoria === o.categoria)?.foto ?? fallbackFoto),
+      }))
+    : defaultOfferte.map((o) => ({ ...o, foto: withSizes(o.foto) }));
+  const oggi = oggiISO();
+  return tutte.filter((o) => !o.al || o.al >= oggi);
+}
+
+/** News dalla più recente. Se su Sanity non ce n'è nessuna, quelle di partenza. */
+export async function getNews(): Promise<News[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("contenuti");
+  let lista: SanityNews[] = [];
+  try {
+    lista = (await client.fetch<SanityNews[]>(NEWS_QUERY)) ?? [];
+  } catch (err) {
+    console.error("sanity.news_fetch_failed", err instanceof Error ? err.message : err);
+  }
+  if (!lista.length) return [...defaultNews].sort((a, b) => b.data.localeCompare(a.data)).map((n) => ({ ...n, foto: withSizes(n.foto) }));
+  return lista.map((n) => ({
+    ...n,
+    estratto: n.estratto ?? "",
+    testo: paragrafi(n.testo) ?? [],
+    foto: fromSanity(n.foto, defaultNews[0].foto),
+  }));
 }
