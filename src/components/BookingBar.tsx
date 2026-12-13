@@ -199,10 +199,8 @@ export function BookingBar({ unita, telefonoLocanda, email, variant = "hero" }: 
         ))}
       </div>
 
+      <div id={id("panel")} role="tabpanel" aria-labelledby={id(`tab-${tab}`)}>
       <form
-        id={id("panel")}
-        role="tabpanel"
-        aria-labelledby={id(`tab-${tab}`)}
         className={`booking-form booking-form-${tab}`}
         onSubmit={submit}
         noValidate
@@ -314,6 +312,7 @@ export function BookingBar({ unita, telefonoLocanda, email, variant = "hero" }: 
 
         <p className="booking-error" role="alert" aria-live="assertive">{error}</p>
       </form>
+      </div>
     </div>
   );
 }

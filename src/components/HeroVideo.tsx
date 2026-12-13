@@ -13,10 +13,12 @@ function connessioneLenta() {
   const c = (navigator as Navigator & { connection?: Conn }).connection;
   return Boolean(c && (c.saveData || /(^|-)2g|3g/.test(c.effectiveType ?? "")));
 }
-export function HeroVideo({ poster, alt, foto }: { poster: string; alt: string; foto: string }) {
+export function HeroVideo({ poster, posterPiccolo, alt, foto }: { poster: string; posterPiccolo: string; alt: string; foto: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   // Finito il video (o se non parte affatto) torna la foto di copertina.
   const [finito, setFinito] = useState(false);
+  // La foto finale si scarica solo quando il video è partito (o non parte), non al primo caricamento.
+  const [caricaFoto, setCaricaFoto] = useState(false);
   // Le foto del sito (public/foto) hanno anche le misure 640 e 1200; quelle da Sanity no.
   const locale = foto.startsWith("/foto/") && foto.endsWith(".webp");
   const base = foto.replace(/\.webp$/, "");
@@ -28,20 +30,26 @@ export function HeroVideo({ poster, alt, foto }: { poster: string; alt: string; 
     const onPause = () => setInPausa(true);
     const onPlay = () => {
       setInPausa(false);
+      setCaricaFoto(true);
       setFinito(false);
     };
-    const onEnded = () => setFinito(true);
+    const onEnded = () => {
+      setCaricaFoto(true);
+      setFinito(true);
+    };
     v.addEventListener("pause", onPause);
     v.addEventListener("play", onPlay);
     v.addEventListener("ended", onEnded);
     const avvia = () => {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || connessioneLenta()) {
+        setCaricaFoto(true);
         setFinito(true);
         return;
       }
       v.preload = "auto";
       v.play().catch(() => {
         onPause();
+        setCaricaFoto(true);
         setFinito(true);
       });
     };
@@ -64,10 +72,20 @@ export function HeroVideo({ poster, alt, foto }: { poster: string; alt: string; 
 
   return (
     <>
+      {/* Il primo fotogramma è una vera immagine con due misure: è lei che Google misura (LCP). */}
+      {/* eslint-disable-next-line @next/next/no-img-element -- poster già in WebP in due misure */}
+      <img
+        src={poster}
+        srcSet={`${posterPiccolo} 1200w, ${poster} 1600w`}
+        sizes="(max-width: 760px) 160vw, (max-width: 1440px) 100vw, 1312px"
+        alt=""
+        aria-hidden="true"
+        fetchPriority="high"
+        className="ph hero-img hero-poster"
+      />
       <video
         ref={ref}
         className="ph hero-img"
-        poster={poster}
         muted
         playsInline
         preload="none"
@@ -78,9 +96,9 @@ export function HeroVideo({ poster, alt, foto }: { poster: string; alt: string; 
       </video>
       {/* eslint-disable-next-line @next/next/no-img-element -- foto già in WebP in tre misure */}
       <img
-        src={foto}
-        srcSet={locale ? `${base}-640.webp 640w, ${base}-1200.webp 1200w, ${foto} 2000w` : undefined}
-        sizes="(max-width: 1440px) 100vw, 1312px"
+        src={caricaFoto ? foto : undefined}
+        srcSet={caricaFoto && locale ? `${base}-640.webp 640w, ${base}-1200.webp 1200w, ${foto} 2000w` : undefined}
+        sizes="(max-width: 760px) 160vw, (max-width: 1440px) 100vw, 1312px"
         alt=""
         aria-hidden="true"
         decoding="async"
@@ -125,7 +143,7 @@ export function VideoButton({ className = "btn line", children }: { className?: 
           if (e.target === dlg.current) dlg.current?.close();
         }}
       >
-        <video ref={vid} controls playsInline preload="none" poster="/video/tenuta-poster.webp">
+        <video ref={vid} controls playsInline preload="none">
           <source src="/video/tenuta.mp4" type="video/mp4" />
         </video>
         <form method="dialog">

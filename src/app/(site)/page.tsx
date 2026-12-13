@@ -24,7 +24,7 @@ export default async function Home() {
     <>
       <section className="hero-wrap" aria-labelledby="hero-title">
         <div className="hero">
-          <HeroVideo poster="/video/tenuta-poster.webp" alt={c.hero.foto.alt} foto={c.hero.foto.src} />
+          <HeroVideo poster="/video/tenuta-poster.webp" posterPiccolo="/video/tenuta-poster-1200.webp" alt={c.hero.foto.alt} foto={c.hero.foto.src} />
           <div className="hero-shade" aria-hidden="true" />
           <div className="hero-text">
             <p className="k k-light">{c.hero.occhiello}</p>
