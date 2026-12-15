@@ -99,6 +99,27 @@ export default async function Ristorante() {
         />
       </section>
 
+      <section className="wrap section" aria-labelledby="serate-title">
+        <div className="section-head">
+          <div>
+            <p className="k">Le serate</p>
+            <h2 id="serate-title" className="d h2">
+              Degustazioni con i vignaioli, <em className="accent-pino">a cena in sala.</em>
+            </h2>
+          </div>
+          <p className="lead">
+            <Link href="/news/serata-il-filo-delle-vigne">Le foto della serata con Il Filò delle Vigne</Link>
+          </p>
+        </div>
+        <Gallery
+          foto={[
+            foto("/foto/serata-vini-bottiglie-calice.webp", "Bottiglie de Il Filò delle Vigne e un calice di bianco"),
+            foto("/foto/serata-vini-risotto.webp", "Il risotto ai funghi servito durante la degustazione"),
+            foto("/foto/serata-vini-sala.webp", "La sala della Locanda durante la serata di degustazione"),
+          ]}
+        />
+      </section>
+
       {proposte.length > 0 && (
         <section className="wrap section" aria-labelledby="proposte-title">
           <div className="section-head">

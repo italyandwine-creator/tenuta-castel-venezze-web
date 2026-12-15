@@ -124,13 +124,13 @@ const paragrafi = (t: unknown): string[] | null =>
   typeof t === "string" && t.trim() ? t.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean) : null;
 
 type SanityOfferta = Omit<Offerta, "foto" | "testo"> & { foto: SanityFoto; testo?: string };
-type SanityNews = Omit<News, "foto" | "testo"> & { foto: SanityFoto; testo?: string };
+type SanityNews = Omit<News, "foto" | "testo" | "galleria"> & { foto: SanityFoto; testo?: string; galleria?: SanityFoto[] };
 
 const OFFERTE_QUERY = `*[_type == "offerta" && defined(slug.current)] | order(coalesce(ordine, 99) asc, _createdAt asc){
   "slug": slug.current, titolo, categoria, sottotitolo, prezzo, periodo, al, inEvidenza, foto, testo, incluso
 }`;
 const NEWS_QUERY = `*[_type == "news" && defined(slug.current)] | order(data desc){
-  "slug": slug.current, titolo, categoria, data, estratto, luogo, dal, al, link, linkTesto, foto, testo
+  "slug": slug.current, titolo, categoria, data, estratto, luogo, dal, al, link, linkTesto, foto, testo, galleria, crediti, video
 }`;
 
 const oggiISO = () => new Date().toISOString().slice(0, 10);
@@ -171,11 +171,22 @@ export async function getNews(): Promise<News[]> {
   } catch (err) {
     console.error("sanity.news_fetch_failed", err instanceof Error ? err.message : err);
   }
-  if (!lista.length) return [...defaultNews].sort((a, b) => b.data.localeCompare(a.data)).map((n) => ({ ...n, foto: withSizes(n.foto) }));
-  return lista.map((n) => ({
-    ...n,
-    estratto: n.estratto ?? "",
-    testo: paragrafi(n.testo) ?? [],
-    foto: fromSanity(n.foto, defaultNews[0].foto),
-  }));
+  if (!lista.length)
+    return [...defaultNews]
+      .sort((a, b) => b.data.localeCompare(a.data))
+      .map((n) => ({ ...n, foto: withSizes(n.foto), galleria: n.galleria?.map(withSizes) }));
+  return lista.map((n) => {
+    const base = defaultNews.find((d) => d.slug === n.slug);
+    const galleria = n.galleria?.length
+      ? n.galleria.map((g) => fromSanity(g, base?.foto ?? defaultNews[0].foto))
+      : base?.galleria?.map(withSizes);
+    return {
+      ...n,
+      estratto: n.estratto ?? "",
+      testo: paragrafi(n.testo) ?? [],
+      foto: fromSanity(n.foto, base?.foto ?? defaultNews[0].foto),
+      galleria,
+      crediti: n.crediti ?? base?.crediti,
+    };
+  });
 }

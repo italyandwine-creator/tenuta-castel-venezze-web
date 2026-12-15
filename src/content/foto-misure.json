@@ -441,6 +441,168 @@
   "width": 2000,
   "height": 1125
  },
+ "serata-vini-bottiglie": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1333
+ },
+ "serata-vini-bottiglie-calice": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1333
+ },
+ "serata-vini-calice-rosso": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1333
+ },
+ "serata-vini-calici-libretto": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1333
+ },
+ "serata-vini-calto-delle-fate": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 3000
+ },
+ "serata-vini-camino": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1333
+ },
+ "serata-vini-chef-impiatta": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 3000
+ },
+ "serata-vini-pietra": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1333
+ },
+ "serata-vini-presentazione": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1333
+ },
+ "serata-vini-risotto": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1333
+ },
+ "serata-vini-risotto-pentola": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1333
+ },
+ "serata-vini-risotto-rosso": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 3000
+ },
+ "serata-vini-rotolini": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 3000
+ },
+ "serata-vini-sala": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1333
+ },
+ "serata-vini-servizio": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1333
+ },
+ "serata-vini-servizio-rosso": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 3000
+ },
+ "serata-vini-sformato": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 1333
+ },
+ "serata-vini-tappo": {
+  "widths": [
+   640,
+   1200,
+   2000
+  ],
+  "width": 2000,
+  "height": 3000
+ },
  "simone": {
   "widths": [
    600
