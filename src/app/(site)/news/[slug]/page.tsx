@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { NOME_NEWS, PageHead, periodoNews, Prose } from "@/components/Blocks";
+import { GalleriaFoto } from "@/components/GalleriaFoto";
 import { getNews } from "@/content/load";
 import { dataBreve } from "@/lib/format";
 
@@ -45,13 +46,38 @@ export default async function NewsArticolo({ params }: PageProps<"/news/[slug]">
         </aside>
         <div>
           <Prose paragrafi={n.testo} />
+          {n.video ? (
+            <p className="more-left">
+              <a href={n.video} className="btn pino" target="_blank" rel="noopener noreferrer">
+                Guarda il video su YouTube
+              </a>
+            </p>
+          ) : null}
+          {n.galleria?.length ? null : (
+            <p className="more-left">
+              <Link href="/news" className="go">
+                <span aria-hidden="true">←</span> Tutte le news
+              </Link>
+            </p>
+          )}
+        </div>
+      </section>
+      {n.galleria?.length ? (
+        <section className="wrap section" aria-labelledby="galleria-title">
+          <div className="section-head">
+            <h2 id="galleria-title" className="d h2">
+              Le foto
+            </h2>
+            {n.crediti ? <p className="lead">{n.crediti}</p> : null}
+          </div>
+          <GalleriaFoto foto={n.galleria} titolo={`Foto: ${n.titolo}`} />
           <p className="more-left">
             <Link href="/news" className="go">
               <span aria-hidden="true">←</span> Tutte le news
             </Link>
           </p>
-        </div>
-      </section>
+        </section>
+      ) : null}
     </>
   );
 }

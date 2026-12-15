@@ -138,7 +138,8 @@ export function NewsCard({ n }: { n: News }) {
 export function periodoNews(n: News) {
   const parti: string[] = [];
   if (n.luogo) parti.push(n.luogo);
-  if (n.dal && n.al) parti.push(`dal ${dataBreve(n.dal)} al ${dataBreve(n.al)}`);
+  if (n.dal && n.al && n.dal === n.al) parti.push(`${dataBreve(n.dal)} ${n.dal.slice(0, 4)}`);
+  else if (n.dal && n.al) parti.push(`dal ${dataBreve(n.dal)} al ${dataBreve(n.al)}`);
   else if (n.dal) parti.push(`dal ${dataBreve(n.dal)}`);
   return parti.join(" · ");
 }

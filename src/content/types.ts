@@ -76,4 +76,7 @@ export type News = {
   linkTesto?: string;
   foto: Foto;
   testo: string[];
+  galleria?: Foto[]; // foto della serata o dell'evento, in ordine di racconto
+  crediti?: string; // es. «Foto di …»
+  video?: string; // link YouTube, se c'è
 };
